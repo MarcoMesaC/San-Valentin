@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>San Valen Valentín jajaja Tín 💘</title>
+  <style>
+    :root {
+      --bg1: #ffdde1;
+      --bg2: #ee9ca7;
+      --card: rgba(255,255,255,.75);
+      --text: #2b2b2b;
+      --yes: #22c55e;
+      --no: #ef4444;
+      --shadow: 0 20px 60px rgba(0,0,0,.18);
+    }
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(1200px 700px at 20% 10%, var(--bg1), transparent 60%),
+                  radial-gradient(1000px 800px at 80% 90%, var(--bg2), transparent 60%),
+                  linear-gradient(135deg, #fff1f2, #ffe4e6);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      overflow:hidden;
+    }
+
+    .card{
+      width:min(680px, 92vw);
+      padding: clamp(18px, 4vw, 34px);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      text-align:center;
+      position: relative;
+    }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.1;
+    }
+    p{
+      margin: 0 0 22px;
+      opacity: .85;
+      font-size: clamp(14px, 2vw, 16px);
+    }
+
+    .stage{
+      position: relative;
+      width: 100%;
+      height: 140px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 18px;
+      margin-top: 8px;
+      user-select:none;
+    }
+
+    button{
+      border:0;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,.12);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:active { transform: scale(.98); }
+    #yesBtn{
+      background: linear-gradient(135deg, #34d399, var(--yes));
+      color: white;
+    }
+    #yesBtn:hover{ filter: brightness(1.05); }
+
+    #noBtn{
+      background: linear-gradient(135deg, #fb7185, var(--no));
+      color: white;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(calc(-50% + 140px), -50%);
+      touch-action: manipulation;
+    }
+
+    .hearts{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      border-radius: 24px;
+    }
+    .heart{
+      position:absolute;
+      font-size: 18px;
+      opacity: .35;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      from { transform: translateY(110%); }
+      to   { transform: translateY(-140%); }
+    }
+
+    .msg{
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 700;
+      min-height: 28px;
+    }
+
+    .footer{
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+    <h1>¿Quieres ser mi San Valen Valentín? 💘</h1>
+    <p>No puedes decir que no (Literalmente jeje) Te amo</p>
+
+    <div class="stage" id="stage">
+      <button id="yesBtn">Sí 💚</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+    <div class="footer">Atte: Tu pollo  🐥✨</div>
+  </main>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const msg = document.getElementById("msg");
+    const stage = document.getElementById("stage");
+    const card = document.getElementById("card");
+
+    // Corazones de fondo (simple y bonito)
+    const hearts = document.getElementById("hearts");
+    const heartChars = ["💗","💖","💘","💞","💕","💓"];
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement("div");
+      s.className = "heart";
+      s.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      s.style.left = Math.random() * 100 + "%";
+      s.style.animationDuration = (6 + Math.random() * 8) + "s";
+      s.style.animationDelay = (-Math.random() * 12) + "s";
+      s.style.fontSize = (14 + Math.random() * 18) + "px";
+      hearts.appendChild(s);
+    }
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function moveNoButton() {
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Limites para que el botón quede dentro de la "stage"
+      const padding = 10;
+      const minX = padding;
+      const maxX = stageRect.width - btnRect.width - padding;
+      const minY = padding;
+      const maxY = stageRect.height - btnRect.height - padding;
+
+      // Posición aleatoria
+      const x = clamp(Math.random() * maxX, minX, maxX);
+      const y = clamp(Math.random() * maxY, minY, maxY);
+
+      // Colocamos respecto a stage (absolute)
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translate(0, 0)";
+    }
+
+    // Primera “posición bonita”
+    // (ya está centrado por CSS, pero al moverlo usamos left/top absolutos)
+    function initNoButton() {
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const startX = stageRect.width / 2 + 90; // a la derecha del sí
+      const startY = stageRect.height / 2 - btnRect.height / 2;
+      noBtn.style.left = startX + "px";
+      noBtn.style.top = startY + "px";
+      noBtn.style.transform = "translate(0, 0)";
+    }
+
+    // Se mueve al acercar mouse
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    // En móvil: cuando intentan tocarlo
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    // Mensaje cuando dice sí
+    yesBtn.addEventListener("click", () => {
+      msg.textContent = "¡Siiiii! 💘 Ya eres mi San Valentín 😍, Te amo mucho";
+      // Efectito
+      card.animate(
+        [{ transform: "scale(1)" }, { transform: "scale(1.02)" }, { transform: "scale(1)" }],
+        { duration: 380, easing: "ease-out" }
+      );
+      // “Desactivamos” el no para que no moleste
+      noBtn.style.opacity = "0.35";
+      noBtn.style.pointerEvents = "none";
+    });
+
+    window.addEventListener("resize", initNoButton);
+    initNoButton();
+  </script>
+</body>
+</html>
